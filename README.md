@@ -1,103 +1,113 @@
 # Agent Book
 
-这是一个面向 Agent 工程学习与整理的中文 Markdown 书稿仓库。项目把 LangChain、LangGraph、Deep Agents 等相关官方文档、教程和工程材料整理成连续章节，重点不是做松散摘要，而是形成可以按顺序阅读的学习资料。
+Agent Book 是一个面向 Agent 工程学习的中文 Markdown 书稿仓库。它把 LangChain、LangGraph、Deep Agents 等官方文档和工程材料整理成连续章节，目标不是做零散摘要，而是形成可以按顺序阅读、复习和二次写作的知识底稿。
 
-## 项目定位
+本仓库默认面向已经了解基础 LLM 概念、希望系统掌握 Agent 应用工程化路径的开发者。内容会保留关键英文术语，例如 Agent、LLM、Tool Calling、Memory、Workflow、Graph、MCP、Checkpoint、Streaming，避免为了中文化而牺牲技术精度。
 
-本仓库适合用于：
+## 当前规模
 
-- 系统学习 LangChain、LangGraph 和 Agent 工程实践。
-- 把分散的英文文档整理成中文章节。
-- 沉淀 Agent 框架、运行时、工具调用、记忆、流式输出、前端集成、多 Agent 和部署观测等主题的学习笔记。
-- 作为后续写作、培训、方案设计或项目落地时的知识底稿。
+| 主题目录 | 章节数 | 阅读重点 |
+| --- | ---: | --- |
+| `langchain/` | 53 | LangChain 的 Agent harness、模型、消息、工具、middleware、memory、前端、多 Agent、测试、部署与观测 |
+| `langgraph/` | 32 | LangGraph 的有状态图执行、checkpoint、persistence、streaming、interrupt、subgraph、API 选择与 Pregel |
+| `DeepAgents/` | 35 | Deep Agents 的生产化 Agent、subagents、skills、sandbox、frontend、ACP、Deep Agents Code 配置与数据位置 |
 
-这些内容默认面向有基础 LLM 概念、希望理解 Agent 系统工程化路径的开发者。
-
-## 目录结构
+## 仓库结构
 
 ```text
 .
-├── DeepAgents/                 # Deep Agents 相关章节，当前预留
-├── langchain/                  # LangChain 中文章节
-├── langgraph/                  # LangGraph 中文章节
+├── Agent.md                         # 给 AI Agent 的仓库级协作规则
+├── claude.md                        # 给 Claude 类工具的仓库级协作规则
+├── DeepAgents/                      # Deep Agents 与 Deep Agents Code 中文章节
+├── langchain/                       # LangChain 中文章节
+├── langgraph/                       # LangGraph 中文章节
 ├── skills/
-│   └── agent-web-to-book/      # 将 Agent 网页资料整理为中文书稿章节的工作规范
+│   └── agent-web-to-book/
+│       ├── SKILL.md                 # 网页资料转中文书稿章节的主规范
+│       └── references/
+│           └── chapter-style.md     # 章节风格与拆分合并规则
 └── README.md
 ```
 
-## 阅读路径
-
-建议按下面顺序阅读：
-
-1. `langchain/01-langchain-overview.md`
-   先理解 LangChain 当前的 Agent harness 定位，以及 `create_agent` 的基本入口。
-2. `langchain/02-langchain-install.md` 到 `langchain/15-langchain-middleware-custom.md`
-   逐步掌握模型、消息、工具、结构化输出、middleware、guardrails 等核心能力。
-3. `langgraph/01-langgraph-overview.md`
-   理解 LangGraph 作为有状态 Agent 编排运行时要解决的问题。
-4. `langgraph/02-langgraph-install.md` 到 `langgraph/18-langgraph-test.md`
-   学习图、节点、状态、持久化、checkpoint、streaming、interrupt、subgraph 和测试。
-5. `langchain/16-langchain-frontend-overview.md` 之后的前端、多 Agent、部署与观测章节
-   用于补齐真实应用中的交互、协作、测试、部署和可观测性。
-6. `langgraph/24-langgraph-frontend-overview.md` 之后的 API 与前端章节
-   适合在需要更底层控制图执行、前端流式通道或 Functional API 时阅读。
-
-## 内容规范
-
-章节文件遵循以下约定：
-
-- 使用中文解释主体内容，关键技术词保留英文，例如 Agent、LLM、Tool Calling、Memory、Workflow、Graph、MCP。
-- 每个来源通常整理成一个 Markdown 章节文件。
-- 文件名使用两位数字前缀，保证阅读顺序稳定，例如 `01-langchain-overview.md`。
-- 章节结构倾向于包含导读、核心概念、机制说明、示例、工程启示和小结。
-- 重要 API 名称、命令、配置项和代码示例应保持准确，不为了中文化而改写标识符。
-- 当内容来自不同版本或不同抽象层，需要在章节中说明差异来源。
-
-## 维护方式
-
-新增章节时建议：
-
-1. 先确认目标目录：`langchain/`、`langgraph/`、`DeepAgents/` 或新的主题目录。
-2. 按当前阅读顺序选择下一个编号。
-3. 使用简短、英文、无空格的 slug 命名文件。
-4. 保持章节标题中的编号与文件顺序一致。
-5. 更新 README 中的阅读路径或目录说明，如果新增内容改变了整体学习顺序。
-
-如果要从网页、官方文档或教程继续整理章节，可以参考：
-
-```text
-skills/agent-web-to-book/SKILL.md
-```
-
-该规范定义了如何把 Agent 相关资料整理成中文书稿章节，包括来源处理、章节结构、文件命名和写作标准。
-
-## 当前主题覆盖
+## 主题地图
 
 ### LangChain
 
-`langchain/` 当前覆盖：
+`langchain/` 适合作为 Agent 应用开发的入口层阅读。它覆盖：
 
-- overview、安装与 quickstart
-- agents、models、messages、tools
-- short-term memory、streaming、event streaming
-- structured output、middleware、guardrails、runtime、context engineering、MCP
-- frontend integrations
-- human-in-the-loop、多 Agent、retrieval、long-term memory
-- studio、testing、deployment、observability
+- overview、install、quickstart、philosophy；
+- agents、models、messages、tools；
+- short-term memory、event streaming、streaming、structured output；
+- middleware、guardrails、runtime、context engineering、MCP；
+- frontend message rendering、tool calling、human-in-the-loop、branching chat、generative UI；
+- multi-agent、subagents、handoffs、skills、router、custom workflow；
+- retrieval、long-term memory、studio、test、unit testing、integration testing、evals、UI、deploy、observability。
 
 ### LangGraph
 
-`langgraph/` 当前覆盖：
+`langgraph/` 适合在你需要更可控的 Agent 运行时、状态管理和执行图时阅读。它覆盖：
 
-- overview、安装与 quickstart
-- application structure、local server
-- thinking in LangGraph、workflows and agents
-- persistence、checkpointers、stores、fault tolerance
-- event streaming、streaming、interrupts、time travel、memory、subgraphs
-- testing、backward compatibility、studio、UI、deployment、observability
-- frontend execution、自定义 stream channels
-- Graph API、Functional API、Pregel
+- overview、install、quickstart、application structure、local server；
+- thinking in LangGraph、workflows and agents；
+- persistence、checkpointers、stores、fault tolerance；
+- event streaming、streaming、interrupts、time travel、memory、subgraphs；
+- test、backward compatibility、studio、UI、deploy、observability；
+- frontend overview、graph execution、custom stream channels；
+- choosing APIs、Graph API、Functional API、Pregel。
 
-## 版本说明
+### Deep Agents
 
-本仓库是学习资料和书稿整理仓库，不是可直接运行的软件项目。章节内容可能依赖对应官方文档的版本和发布时间。涉及具体 API、模型名称、部署命令或平台能力时，应以章节中标注的来源和当前官方文档为准。
+`DeepAgents/` 适合在你关心长任务 Agent、生产化运行和代码 Agent 时阅读。它覆盖：
+
+- overview、quickstart、customization、comparison、going to production；
+- models、tools、context engineering、multimodal、backends；
+- subagents、async subagents、human-in-the-loop、permissions、memory、skills、sandboxes；
+- dynamic subagents、profiles、event streaming、streaming、rubric；
+- frontend overview、subagent streaming、todo list、sandbox、ACP；
+- Deep Agents Code 的 overview、memory and skills、remote sandboxes、subagents、providers、configuration、MCP tools、data locations。
+
+## 写作原则
+
+本仓库中的章节按中文技术书稿而不是普通笔记来写：
+
+- 每个来源链接通常生成一个独立 Markdown 文件，不把多个链接混在同一个章节里。
+- 文件名使用两位数字前缀，保证排序就是阅读顺序，例如 `01-langchain-overview.md`。
+- 章节标题使用 `# 第 N 章 ...`，内部小节使用 `## N.x ...`。
+- 章节应包含导读、问题背景、核心概念、机制说明、工程启示和本章小结。
+- API 名称、命令、JSON、配置项、类名和函数名保持原样。
+- 对来源文档中较碎的内容进行重组，但不改写技术事实。
+- 当内容涉及版本、配置、安全边界、失败模式或限制条件时，应明确写出来。
+
+## 新增章节流程
+
+新增网页文档章节时，先确认目标主题目录，然后按目录内下一个编号创建文件：
+
+```text
+langchain/54-xxx.md
+langgraph/33-xxx.md
+DeepAgents/36-xxx.md
+```
+
+推荐流程：
+
+1. 读取 `Agent.md`、`claude.md` 和 `skills/agent-web-to-book/SKILL.md`。
+2. 如果是长文档或需要判断拆分合并，继续读取 `skills/agent-web-to-book/references/chapter-style.md`。
+3. 抓取或检查原始网页内容。
+4. 以一个来源链接一个章节文件为默认粒度。
+5. 写入编号文件，并保持 slug 简短、英文、小写、无空格。
+6. 回读文件，确认 UTF-8、标题层级和编号连续性。
+
+## AI 协作规则
+
+这个仓库经常由 AI 助手继续整理章节。任何 AI 在修改 Markdown、配置或项目结构前，都必须先读取：
+
+- `Agent.md`
+- `claude.md`
+- `skills/agent-web-to-book/SKILL.md`
+- 必要时读取 `skills/agent-web-to-book/references/chapter-style.md`
+
+这些文件定义了本仓库的核心约束：先读 skills，再修改文件；一条来源链接通常对应一个编号章节；中文优先；不覆盖无关改动；修改后必须验证 Markdown 可读。
+
+## 版本与来源说明
+
+本仓库是学习资料和书稿整理仓库，不是可直接运行的软件项目。章节内容依赖对应官方文档在整理时的状态。涉及具体 API、模型名称、配置项、部署命令或平台能力时，应以章节中的参考资料和当前官方文档为准。
