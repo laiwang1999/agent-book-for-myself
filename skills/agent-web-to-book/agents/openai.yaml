@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Web To Book"
+  short_description: "将 Agent 网页资料整理成中文书稿式 Markdown 章节。"
+  default_prompt: "Use $agent-web-to-book to turn these Agent-related web documents into clear Chinese Markdown book chapters."
